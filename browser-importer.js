@@ -88,7 +88,7 @@
     if(!chunks.length)fail("No supported modern Java block-state chunks were found. Very old worlds and some newer chunk formats are not supported yet.");
     const minX=Math.min(...chunks.map(c=>c.x*16)),maxX=Math.max(...chunks.map(c=>c.x*16+15)),minZ=Math.min(...chunks.map(c=>c.z*16)),maxZ=Math.max(...chunks.map(c=>c.z*16+15));
     const width=maxX-minX+1,height=maxZ-minZ+1,scale=Math.max(1,Math.ceil(Math.max(width,height)/4096)),w=Math.ceil(width/scale),h=Math.ceil(height/scale);
-    const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{willReadFrequently:true}),img=ctx.createImageData(w,h);for(let p=0;p<img.data.length;p+=4){img.data[p]=26;img.data[p+1]=35;img.data[p+2]=27;img.data[p+3]=255}
+    const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const heightMap=new Int16Array(w*h);heightMap.fill(72);const ctx=canvas.getContext("2d",{willReadFrequently:true}),img=ctx.createImageData(w,h);for(let p=0;p<img.data.length;p+=4){img.data[p]=26;img.data[p+1]=35;img.data[p+2]=27;img.data[p+3]=255}
     for(const c of chunks){const ox=c.x*16-minX,oz=c.z*16-minZ;for(let k=0;k<256;k++){const top=c.surface[k];if(!top)continue;const rgb=color(top.name),x=Math.floor((ox+k%16)/scale),z=Math.floor((oz+Math.floor(k/16))/scale),p=(z*w+x)*4;if(p<0||p>=img.data.length)continue;const shade=.88+(top.y%32)/160;img.data[p]=Math.min(255,rgb[0]*shade);img.data[p+1]=Math.min(255,rgb[1]*shade);img.data[p+2]=Math.min(255,rgb[2]*shade);img.data[p+3]=255;heightMap[z*w+x]=top.y}}
     ctx.putImageData(img,0,0);
     return {canvas,bounds:{minX,maxX,minZ,maxZ},chunkCount:chunks.length,scale,width,height,heightMap};
