@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "tools/mcmap_import.py"
+      - "app.js"
+      - "browser-importer.js"
+      - "index.html"
       - "tests/test_mcmap_import.py"
       - ".github/workflows/test-importer.yml"
   pull_request:
