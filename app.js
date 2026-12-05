@@ -53,10 +53,33 @@
     savedWrap.innerHTML=list.map(()=>'<div class="saved-item"><div class="saved-thumb">▦</div><div class="saved-info"><b></b><small></small></div><button class="saved-rename" type="button">RENAME</button><button class="saved-open" type="button">OPEN ↗</button></div>').join('');
     [...savedWrap.querySelectorAll('.saved-item')].forEach((node,index)=>{const item=list[index];node.querySelector('b').textContent=item.name;node.querySelector('small').textContent='CODE '+item.code;node.querySelector('.saved-rename').addEventListener('click',()=>{const name=prompt('Server name:',item.name);if(name&&name.trim())saveMap(item.code,name.trim())});node.querySelector('.saved-open').addEventListener('click',()=>openMap(item.code,item.name))})}
   function showMessage(message){results.className='search-results show';results.textContent=message}
-  function openMap(code,name){if(code!==demoCode){showMessage(name+' is saved. Live map lookup is not connected yet.');return}saveMap(code,name||demoName);showMessage('Sample world found: '+(name||demoName)+'. The real map service is not connected yet.')}
-  function searchCode(){const code=codeInput.value.trim();if(!/^\d{10}$/.test(code)){showMessage('Enter a complete 10-digit map code.');return}const found=readSaved().find(item=>item.code===code);if(found){showMessage('Saved world: '+found.name);return}const name=prompt('Name this server to save its map code:',code===demoCode?demoName:'');if(!name||!name.trim())return;saveMap(code,name.trim());showMessage('Saved '+name.trim()+' with code '+code+'.')}
-  codeInput.addEventListener('input',()=>{codeInput.value=codeInput.value.replace(/\D/g,'').slice(0,10);clearTimeout(searchTimer);if(codeInput.value.length===10)searchTimer=setTimeout(searchCode,450);else results.className='search-results'});
-  codeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const code=codeInput.value.trim(),found=readSaved().find(x=>x.code===code);if(found)openMap(found.code,found.name);else searchCode()}});
+  const viewer=document.getElementById('mapViewer'),mapCanvas=document.getElementById('sampleMap'),mapCtx=mapCanvas.getContext('2d'),coords=document.getElementById('mapCoordinates'),copyTeleport=document.getElementById('copyTeleport');let selectedXYZ=null;
+  function paintSampleMap(){
+    const w=mapCanvas.width,h=mapCanvas.height,c=mapCtx;c.clearRect(0,0,w,h);c.fillStyle='#537c43';c.fillRect(0,0,w,h);
+    // Pixelated forest, clearings, rivers, lakes, roads and buildings.
+    for(let y=0;y<h;y+=16)for(let x=0;x<w;x+=16){const n=Math.sin(x*.037)*Math.cos(y*.029)+Math.sin((x+y)*.014);c.fillStyle=n>.95?'#315b35':n<-.95?'#6f9250':'#5e8848';c.fillRect(x,y,15,15)}
+    c.fillStyle='#347fbd';c.beginPath();c.moveTo(0,410);c.bezierCurveTo(180,330,230,470,380,390);c.bezierCurveTo(520,310,610,440,760,340);c.bezierCurveTo(840,300,900,330,960,270);c.lineTo(960,315);c.bezierCurveTo(860,380,820,350,760,390);c.bezierCurveTo(600,500,520,370,390,440);c.bezierCurveTo(230,530,150,390,0,465);c.closePath();c.fill();
+    c.fillStyle='#3b8bc7';c.beginPath();c.ellipse(700,175,85,48,-.35,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(260,170,48,29,.4,0,Math.PI*2);c.fill();
+    c.strokeStyle='#b6a27a';c.lineWidth=22;c.lineCap='square';c.beginPath();c.moveTo(110,540);c.lineTo(240,410);c.lineTo(380,410);c.lineTo(505,280);c.lineTo(770,280);c.stroke();
+    c.strokeStyle='#dfc99a';c.lineWidth=5;c.beginPath();c.moveTo(110,540);c.lineTo(240,410);c.lineTo(380,410);c.lineTo(505,280);c.lineTo(770,280);c.stroke();
+    function building(x,y,size,color){c.fillStyle='#4a3a2a';c.fillRect(x-3,y+size-4,size+6,8);c.fillStyle=color;c.fillRect(x,y,size,size*.72);c.fillStyle='#8b6540';c.fillRect(x-3,y-7,size+6,10);c.fillStyle='#30271e';c.fillRect(x+size*.4,y+size*.35,size*.2,size*.37);c.fillStyle='#b9d4df';c.fillRect(x+5,y+5,8,7);c.fillRect(x+size-13,y+5,8,7)}
+    for(let k=0;k<8;k++)building(300+(k%4)*36,325+Math.floor(k/4)*38,27,'#9a8055');
+    building(630,205,48,'#b69b6c');building(680,218,31,'#a88c61');building(150,250,35,'#96764e');building(825,445,45,'#a68a61');
+    c.font='bold 18px DM Sans, sans-serif';c.fillStyle='#f1f4df';c.strokeStyle='#243523';c.lineWidth=5;
+    const labels=[['SPAWN',630,190],['VILLAGE',295,310],['PINEWOOD BASE',815,430],['LAKE',675,110]];
+    labels.forEach(([t,x,y])=>{c.strokeText(t,x,y);c.fillText(t,x,y)});
+    // Map border, compass and coordinate grid.
+    c.strokeStyle='#d6e4b455';c.lineWidth=2;c.strokeRect(10,10,w-20,h-20);c.fillStyle='#eaf2d7';c.font='bold 20px DM Mono';c.fillText('N ↑',w-75,45);
+    for(let x=80;x<w;x+=160){c.fillStyle='#f3f3d6aa';c.font='12px DM Mono';c.fillText(String(x-480),x,25)}
+  }
+  function openMap(code,name){if(code!==demoCode){showMessage('That code is not in the sample directory yet. Try '+demoCode+'.');return}saveMap(code,name||demoName);document.getElementById('viewerName').textContent=name||demoName;document.getElementById('viewerCode').textContent='MAP CODE · '+code;viewer.hidden=false;document.body.style.overflow='hidden';paintSampleMap()}
+  function closeMap(){viewer.hidden=true;document.body.style.overflow=''}
+  document.getElementById('closeViewer').addEventListener('click',closeMap);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden)closeMap()});
+  mapCanvas.addEventListener('click',e=>{const r=mapCanvas.getBoundingClientRect(),x=Math.round((e.clientX-r.left)/r.width*mapCanvas.width),z=Math.round((e.clientY-r.top)/r.height*mapCanvas.height);const worldX=x-480,worldZ=z-320,y=72;selectedXYZ={x:worldX,y,z:worldZ};coords.textContent='X: '+worldX+'   Y: '+y+'   Z: '+worldZ;copyTeleport.disabled=false});
+  copyTeleport.addEventListener('click',()=>{if(!selectedXYZ)return;const p=selectedXYZ;const command='/tp @s '+p.x+' '+p.y+' '+p.z;navigator.clipboard?.writeText(command).then(()=>{copyTeleport.textContent='COPIED ✓';setTimeout(()=>copyTeleport.textContent='COPY /TP COMMAND',1300)}).catch(()=>{coords.textContent=command})});
+  function searchCode(){const code=codeInput.value.trim();if(!/^\\d{10}$/.test(code)){showMessage('Enter a complete 10-digit map code.');return}const found=readSaved().find(item=>item.code===code);if(found){openMap(found.code,found.name);return}if(code===demoCode){openMap(demoCode,demoName);return}showMessage('Map code not found. Try the sample code '+demoCode+'.')}
+  codeInput.addEventListener('input',()=>{codeInput.value=codeInput.value.replace(/\\D/g,'').slice(0,10);clearTimeout(searchTimer);if(codeInput.value.length===10)searchTimer=setTimeout(searchCode,450);else results.className='search-results'});
+  codeInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchCode()}});
   renderSaved();
   const modal=document.getElementById('createModal'),body=document.getElementById('modalBody'),title=document.getElementById('modalTitle'),stepNumber=document.getElementById('stepNumber'),progress=[...document.querySelectorAll('.modal-progress i')],back=document.getElementById('backStep'),next=document.getElementById('nextStep');let step=1,edition='Java',mapName='',selectedFile=null;
   function openModal(){modal.hidden=false;document.body.style.overflow='hidden';step=1;edition='Java';selectedFile=null;next.onclick=null;renderStep()}
