@@ -1,28 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Minecraft Mapper — interactive aerial world map prototype.">
-  <title>Minecraft Mapper — Map Viewer</title><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101710"><meta name="description" content="Explore Minecraft worlds from above. Find a server map or create your own with Minecraft Mapper.">
+<title>Minecraft Mapper — See your world differently</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar"><div class="brand"><span class="brand-mark">M</span><span>Minecraft <b>Mapper</b></span></div><div class="demo-label">INTERACTIVE MAP PROTOTYPE</div></header>
-  <main class="layout">
-    <section class="map-column">
-      <div class="map-heading"><div><p class="eyebrow">WORLD VIEWER</p><h1>Survival SMP — Example</h1><p class="subheading">Aerial map preview · Example data only</p></div><div class="map-code"><span>MAP CODE</span><b>5831047291</b></div></div>
-      <div class="map-shell" id="mapShell"><div class="map-world" id="mapWorld" aria-label="Interactive example map">
-        <div class="terrain water"></div><div class="terrain forest"></div><div class="terrain sand"></div><div class="road"></div>
-        <div class="building build-a"></div><div class="building build-b"></div><div class="building build-c"></div>
-        <button class="poi" style="left:55%;top:42%" data-name="Spawn" data-x="120" data-y="72" data-z="-40">⌂<span>Spawn</span></button>
-        <button class="poi" style="left:72%;top:66%" data-name="Village" data-x="188" data-y="68" data-z="35">◆<span>Village</span></button>
-        <button class="poi" style="left:31%;top:70%" data-name="Player Base" data-x="-65" data-y="81" data-z="48">⌂<span>Player Base</span></button>
-        <div class="grid-overlay"></div>
-      </div><div class="map-hint">Drag to move · Scroll to zoom · Hover for coordinates</div><div class="zoom-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset map">↺</button></div></div>
-      <div class="map-footer"><span><i class="dot green"></i> Example map loaded</span><span id="zoomValue">100%</span></div>
-    </section>
-    <aside class="side-panel"><section class="panel-card"><p class="eyebrow">CURSOR POSITION</p><div class="coords"><div><small>X</small><b id="coordX">—</b></div><div><small>Y</small><b id="coordY">—</b></div><div><small>Z</small><b id="coordZ">—</b></div></div><p class="muted" id="coordHelp">Move your cursor over the map.</p><button class="primary-button" id="copyCoords" disabled>Copy teleport command</button></section>
-    <section class="panel-card"><p class="eyebrow">SELECTED MARKER</p><h2 id="poiName">Nothing selected</h2><p class="muted" id="poiCoords">Click a map marker to inspect its coordinates.</p></section>
-    <section class="panel-card"><p class="eyebrow">MAP LEGEND</p><div class="legend"><span><i class="swatch grass"></i> Grassland</span><span><i class="swatch water-swatch"></i> Water</span><span><i class="swatch forest-swatch"></i> Forest</span><span><i class="swatch road-swatch"></i> Path / road</span></div></section>
-    <p class="prototype-note">Prototype only: terrain and coordinates are illustrative sample data. Real Java/Bedrock world parsing, map uploads, accounts and hosted map codes are not connected yet.</p></aside>
-  </main><script src="app.js"></script>
+<nav class="nav"><a class="brand" href="#"><span class="brand-cube">▦</span><span>MINECRAFT <b>MAPPER</b></span></a><div class="nav-right"><a href="#find-map">Explore maps</a><a href="#create-map">Create a map</a><span class="nav-status"><i></i> WORLD ONLINE</span></div></nav>
+<main>
+<section class="hero">
+<div class="hero-copy"><div class="kicker"><span></span> YOUR WORLD, FROM A NEW PERSPECTIVE</div><h1>Every block.<br>One <em>big picture.</em></h1><p>Turn your Minecraft world into an interactive map. Explore every corner, find your builds, and get the exact coordinates you need.</p><a class="hero-cta" href="#find-map">Explore a world <b>↘</b></a><div class="hero-proof"><span class="proof-icon">⌖</span><span>Zoom in. Find your place. Get there.</span></div></div>
+<div class="hero-art" aria-label="Animated voxel Minecraft landscape">
+<div class="sky-glow"></div><div class="sun"></div><div class="floating-cube cube-one"></div><div class="floating-cube cube-two"></div><div class="floating-cube cube-three"></div>
+<div class="voxel-world"><div class="mountain mountain-back"></div><div class="mountain mountain-mid"></div><div class="mountain mountain-front"></div><div class="river"></div><div class="forest-patch patch-one"></div><div class="forest-patch patch-two"></div><div class="village-house house-one"><i></i></div><div class="village-house house-two"><i></i></div><div class="village-house house-three"><i></i></div><div class="map-pin pin-a">⌖</div><div class="map-pin pin-b">◆</div></div>
+<div class="art-caption"><span class="live-dot"></span> A WORLD WAITING TO BE EXPLORED <b>+ VIEW MAP</b></div><div class="art-coords">X: 248&nbsp;&nbsp; Y: 72&nbsp;&nbsp; Z: -136</div>
+</div>
+<div class="hero-bottom"><span>BUILT FOR YOUR MINECRAFT WORLD</span><span>JAVA EDITION · BEDROCK EDITION</span><span>01 / EXPLORE</span></div>
+</section>
+<section class="intro-strip"><div class="intro-number">01</div><div><p class="section-kicker">FIND YOUR WAY BACK</p><h2>Your world is bigger<br>than you remember.</h2></div><p class="intro-text">Enter a map code to jump straight into a world. Your saved servers stay close, ready whenever you need them.</p></section>
+<section class="finder-section" id="find-map">
+<div class="section-top"><div><p class="section-kicker">WORLD DIRECTORY / 01</p><h2>Where are we<br><em>going today?</em></h2></div><span class="section-side-note">ONE CODE. ONE WORLD.<br>INFINITE PLACES TO FIND.</span></div>
+<div class="spotlight-wrap"><div class="spotlight"><span class="search-symbol">⌕</span><input id="mapCodeInput" type="text" inputmode="numeric" maxlength="10" placeholder="Enter your 10-digit map code..." autocomplete="off" aria-label="Map code"><kbd>↵</kbd></div><div class="spotlight-meta"><span><i></i> SEARCH MAP CODE</span><span>YOUR MAPS ARE SAVED ON THIS DEVICE</span></div><div class="search-results" id="searchResults" aria-live="polite"></div></div>
+<div class="saved-heading"><span>YOUR RECENT WORLDS</span><span id="savedCount">0 SAVED</span></div><div class="saved-list" id="savedMaps"><div class="empty-saved"><span>▧</span><p>Your explored worlds will appear here.</p></div></div>
+<a class="create-bar" href="#create-map"><span class="create-icon">＋</span><span><b>Create a map</b><small>Import a Minecraft world and turn it into a map.</small></span><span class="create-arrow">↗</span></a>
+</section>
+<section class="features"><div class="feature-heading"><p class="section-kicker">MADE FOR EXPLORERS</p><h2>Less getting lost.<br><em>More making memories.</em></h2></div><div class="feature-grid"><article><span>⌖</span><h3>Coordinates that matter</h3><p>Pick a spot on the map and get its Minecraft coordinates.</p></article><article><span>◫</span><h3>Your world, in view</h3><p>Pan around and zoom into the places you know by heart.</p></article><article><span>⚑</span><h3>Places worth saving</h3><p>Keep track of bases, villages, spawn and your favourite spots.</p></article></div></section>
+<section class="create-section" id="create-map"><div class="create-copy"><p class="section-kicker">BUILD YOUR WORLD DIRECTORY / 02</p><h2>Bring your world<br><em>into the map.</em></h2><p>Start with a world save. Choose your edition, give your server a name, and prepare your map.</p><div class="create-steps"><span><b>01</b> Choose edition</span><span><b>02</b> Name your world</span><span><b>03</b> Select world file</span></div></div><div class="create-card"><div class="card-top"><span class="card-cube">▦</span><span>NEW WORLD PROJECT</span><span class="card-step">STEP 01 / 03</span></div><h3>Start a new map</h3><p>Have a Minecraft world save ready? Let's get it mapped.</p><button class="start-create" id="startCreate">Create your map <b>→</b></button><small>JAVA & BEDROCK WORKFLOWS · IMPORTER PREVIEW</small></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-cube">▦</span><span>MINECRAFT <b>MAPPER</b></span></a><span>MADE FOR THE WORLDS WE BUILD.</span><span>© 2026 MINECRAFT MAPPER</span></footer>
+<div class="modal-backdrop" id="createModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="modal-progress"><i class="active"></i><i></i><i></i></div><p class="section-kicker">NEW MAP / STEP <span id="stepNumber">01</span> OF 03</p><h2 id="modalTitle">Choose your edition</h2><div id="modalBody"><div class="edition-options"><button class="edition-choice selected" data-edition="Java"><b>JAVA</b><small>PC · Java Edition</small></button><button class="edition-choice" data-edition="Bedrock"><b>BEDROCK</b><small>Windows · Console · Mobile</small></button></div></div><div class="modal-actions"><button class="back-step" id="backStep" disabled>Back</button><button class="next-step" id="nextStep">Continue →</button></div><p class="modal-note">This is an importer preview. World processing and cloud publishing are not connected yet.</p></section></div>
+<script src="app.js"></script>
 </body></html>
