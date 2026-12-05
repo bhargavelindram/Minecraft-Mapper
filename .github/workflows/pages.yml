@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "styles.css"
       - "app.js"
+      - "browser-importer.js"
       - "map.html"
       - "map-viewer.css"
       - "map-viewer.js"
