@@ -2,32 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101710"><meta name="description" content="Explore Minecraft worlds from above. Find a server map or create your own with Minecraft Mapper.">
-<title>Minecraft Mapper — See your world differently</title><link rel="stylesheet" href="./styles.css?v=3">
+<meta name="theme-color" content="#101710"><meta name="description" content="Minecraft Mapper — explore your world from above.">
+<title>Minecraft Mapper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
-<nav class="nav"><a class="brand" href="#"><span class="brand-cube">▦</span><span>MINECRAFT <b>MAPPER</b></span></a><div class="nav-right"><a href="#find-map">Explore maps</a><a href="#create-map">Create a map</a><span class="nav-status"><i></i> WORLD ONLINE</span></div></nav>
+<header class="site-header">
+  <a class="logo-link" href="#" aria-label="Minecraft Mapper home"><img src="./assets/minecraft-mapper-logo.webp" alt="Minecraft Mapper map logo"></a>
+  <div class="header-title">MINECRAFT MAPPER</div>
+</header>
 <main>
-<section class="hero">
-<div class="hero-copy"><div class="kicker"><span></span> YOUR WORLD, FROM A NEW PERSPECTIVE</div><h1>Every block.<br>One <em>big picture.</em></h1><p>Turn your Minecraft world into an interactive map. Explore every corner, find your builds, and get the exact coordinates you need.</p><a class="hero-cta" href="#find-map">Explore a world <b>↘</b></a><div class="hero-proof"><span class="proof-icon">⌖</span><span>Zoom in. Find your place. Get there.</span></div></div>
-<div class="hero-art" aria-label="Animated voxel Minecraft landscape">
-<div class="sky-glow"></div><div class="sun"></div><div class="floating-cube cube-one"></div><div class="floating-cube cube-two"></div><div class="floating-cube cube-three"></div>
-<div class="voxel-world"><div class="mountain mountain-back"></div><div class="mountain mountain-mid"></div><div class="mountain mountain-front"></div><div class="river"></div><div class="forest-patch patch-one"></div><div class="forest-patch patch-two"></div><div class="village-house house-one"><i></i></div><div class="village-house house-two"><i></i></div><div class="village-house house-three"><i></i></div><div class="map-pin pin-a">⌖</div><div class="map-pin pin-b">◆</div></div>
-<div class="art-caption"><span class="live-dot"></span> A WORLD WAITING TO BE EXPLORED <b>+ VIEW MAP</b></div><div class="art-coords">X: 248&nbsp;&nbsp; Y: 72&nbsp;&nbsp; Z: -136</div>
-</div>
-<div class="hero-bottom"><span>BUILT FOR YOUR MINECRAFT WORLD</span><span>JAVA EDITION · BEDROCK EDITION</span><span>01 / EXPLORE</span></div>
-</section>
-<section class="intro-strip"><div class="intro-number">01</div><div><p class="section-kicker">FIND YOUR WAY BACK</p><h2>Your world is bigger<br>than you remember.</h2></div><p class="intro-text">Enter a map code to jump straight into a world. Your saved servers stay close, ready whenever you need them.</p></section>
-<section class="finder-section" id="find-map">
-<div class="section-top"><div><p class="section-kicker">WORLD DIRECTORY / 01</p><h2>Where are we<br><em>going today?</em></h2></div><span class="section-side-note">ONE CODE. ONE WORLD.<br>INFINITE PLACES TO FIND.</span></div>
-<div class="spotlight-wrap"><div class="spotlight"><span class="search-symbol">⌕</span><input id="mapCodeInput" type="text" inputmode="numeric" maxlength="10" placeholder="Enter your 10-digit map code..." autocomplete="off" aria-label="Map code"><kbd>↵</kbd></div><div class="spotlight-meta"><span><i></i> SEARCH MAP CODE</span><span>YOUR MAPS ARE SAVED ON THIS DEVICE</span></div><div class="search-results" id="searchResults" aria-live="polite"></div></div>
-<div class="saved-heading"><span>YOUR RECENT WORLDS</span><span id="savedCount">0 SAVED</span></div><div class="saved-list" id="savedMaps"><div class="empty-saved"><span>▧</span><p>Your explored worlds will appear here.</p></div></div>
-<a class="create-bar" href="#create-map"><span class="create-icon">＋</span><span><b>Create a map</b><small>Import a Minecraft world and turn it into a map.</small></span><span class="create-arrow">↗</span></a>
-</section>
-<section class="features"><div class="feature-heading"><p class="section-kicker">MADE FOR EXPLORERS</p><h2>Less getting lost.<br><em>More making memories.</em></h2></div><div class="feature-grid"><article><span>⌖</span><h3>Coordinates that matter</h3><p>Pick a spot on the map and get its Minecraft coordinates.</p></article><article><span>◫</span><h3>Your world, in view</h3><p>Pan around and zoom into the places you know by heart.</p></article><article><span>⚑</span><h3>Places worth saving</h3><p>Keep track of bases, villages, spawn and your favourite spots.</p></article></div></section>
-<section class="create-section" id="create-map"><div class="create-copy"><p class="section-kicker">BUILD YOUR WORLD DIRECTORY / 02</p><h2>Bring your world<br><em>into the map.</em></h2><p>Start with a world save. Choose your edition, give your server a name, and prepare your map.</p><div class="create-steps"><span><b>01</b> Choose edition</span><span><b>02</b> Name your world</span><span><b>03</b> Select world file</span></div></div><div class="create-card"><div class="card-top"><span class="card-cube">▦</span><span>NEW WORLD PROJECT</span><span class="card-step">STEP 01 / 03</span></div><h3>Start a new map</h3><p>Have a Minecraft world save ready? Let's get it mapped.</p><button class="start-create" id="startCreate">Create your map <b>→</b></button><small>JAVA & BEDROCK WORKFLOWS · IMPORTER PREVIEW</small></div></section>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR WORLD, FROM ABOVE</p>
+      <h1>Every world.<br><span>One map.</span></h1>
+      <p class="hero-subtitle">Find your world. Explore every block.</p>
+      <a class="hero-link" href="#worlds">EXPLORE MAPS <span>↓</span></a>
+    </div>
+    <div class="earth-stage">
+      <div class="earth-halo"></div>
+      <canvas id="earthCanvas" width="560" height="560" role="img" aria-label="Interactive rotating pixel-art Minecraft Earth. Drag to rotate."></canvas>
+      <span class="earth-hint">DRAG TO ROTATE</span>
+    </div>
+  </section>
+  <section class="worlds" id="worlds">
+    <div class="section-heading"><span class="section-index">01</span><h2>FIND YOUR WORLD</h2></div>
+    <div class="world-search">
+      <span class="search-icon">⌕</span>
+      <input id="mapCodeInput" type="text" inputmode="numeric" maxlength="10" placeholder="Enter your 10-digit map code" autocomplete="off" aria-label="Map code">
+      <kbd>↵</kbd>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+    <button class="create-bar" id="startCreate" type="button">
+      <span class="create-plus">＋</span><span class="create-label">CREATE MAP</span><span class="create-arrow">↗</span>
+    </button>
+    <div class="saved-heading"><span>SAVED WORLDS</span><span id="savedCount">0 SAVED</span></div>
+    <div class="saved-list" id="savedMaps"><div class="empty-saved">Your saved worlds will appear here.</div></div>
+  </section>
 </main>
-<footer><a class="brand" href="#"><span class="brand-cube">▦</span><span>MINECRAFT <b>MAPPER</b></span></a><span>MADE FOR THE WORLDS WE BUILD.</span><span>© 2026 MINECRAFT MAPPER</span></footer>
-<div class="modal-backdrop" id="createModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="modal-progress"><i class="active"></i><i></i><i></i></div><p class="section-kicker">NEW MAP / STEP <span id="stepNumber">01</span> OF 03</p><h2 id="modalTitle">Choose your edition</h2><div id="modalBody"><div class="edition-options"><button class="edition-choice selected" data-edition="Java"><b>JAVA</b><small>PC · Java Edition</small></button><button class="edition-choice" data-edition="Bedrock"><b>BEDROCK</b><small>Windows · Console · Mobile</small></button></div></div><div class="modal-actions"><button class="back-step" id="backStep" disabled>Back</button><button class="next-step" id="nextStep">Continue →</button></div><p class="modal-note">This is an importer preview. World processing and cloud publishing are not connected yet.</p></section></div>
-<script src="./app.js?v=3"></script>
+<footer><img src="./assets/minecraft-mapper-logo.webp" alt=""><span>MINECRAFT MAPPER</span></footer>
+<div class="modal-backdrop" id="createModal" hidden>
+<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<button class="modal-close" id="closeModal" aria-label="Close">×</button>
+<div class="modal-progress"><i class="active"></i><i></i><i></i></div>
+<p class="modal-step">NEW MAP / <span id="stepNumber">01</span> OF 03</p>
+<h2 id="modalTitle">Choose your edition</h2>
+<div id="modalBody"><div class="edition-options"><button class="edition-choice selected" data-edition="Java"><b>JAVA</b><small>PC · Java Edition</small></button><button class="edition-choice" data-edition="Bedrock"><b>BEDROCK</b><small>Windows · Console · Mobile</small></button></div></div>
+<div class="modal-actions"><button class="back-step" id="backStep" disabled>BACK</button><button class="next-step" id="nextStep">CONTINUE →</button></div>
+<p class="modal-note">World importing and map publishing are still being built.</p>
+</section>
+</div>
+<script src="./app.js?v=4"></script>
 </body></html>
