@@ -54,3 +54,35 @@ Open `index.html` in a browser to try the web prototype.
 - `packages/mcmap_core/`: package format, validation and coordinate helpers.
 - `docs/`: architecture and .mcmap format documentation.
 - `tests/`: automated tests.
+
+## Java world importer (first implementation)
+
+A first working Java Edition import/export pipeline now lives in `tools/mcmap_import.py`. It uses only Python's standard library.
+
+### Import a world
+
+1. Make a backup of the Minecraft world.
+2. Locate the extracted Java world folder containing `level.dat` and `region/` (do not point it at the ZIP file itself).
+3. Run:
+
+```bash
+python3 tools/mcmap_import.py import-java "/path/to/your/world" "./exports/my-world.mcmap" --name "My Server"
+```
+
+4. Validate the package:
+
+```bash
+python3 tools/mcmap_import.py validate "./exports/my-world.mcmap"
+```
+
+The v1 package is a ZIP container containing `manifest.json`, a rendered `map.png` overview (one pixel per block), and `chunks/*.json` with section palettes and all 4096 block palette indices per section. That retained block data is the basis for detailed building display and future zoom tiles.
+
+### Current importer scope
+
+- Java Edition Anvil region files (`.mca`) and compressed NBT chunks.
+- Modern block-state palettes (Java 1.13+ format).
+- Top-down surface rendering that reads actual block states, including player-built structures.
+- Versioned `.mcmap` v1 package and structural validation.
+- Standard-library-only implementation.
+
+Not supported in this first pass: Bedrock worlds, pre-1.13 numeric block chunks, external `.mcc` chunk streams, LZ4-compressed chunks, and very large overview images that require tiled output. The importer currently skips unreadable/unsupported chunks rather than modifying the source world. Work on compatibility, tiled rendering, and real-world fixture coverage is next.
