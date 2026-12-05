@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Minecraft Mapper — interactive aerial world map prototype.">
+  <title>Minecraft Mapper — Map Viewer</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">M</span><span>Minecraft <b>Mapper</b></span></div><div class="demo-label">INTERACTIVE MAP PROTOTYPE</div></header>
+  <main class="layout">
+    <section class="map-column">
+      <div class="map-heading"><div><p class="eyebrow">WORLD VIEWER</p><h1>Survival SMP — Example</h1><p class="subheading">Aerial map preview · Example data only</p></div><div class="map-code"><span>MAP CODE</span><b>5831047291</b></div></div>
+      <div class="map-shell" id="mapShell"><div class="map-world" id="mapWorld" aria-label="Interactive example map">
+        <div class="terrain water"></div><div class="terrain forest"></div><div class="terrain sand"></div><div class="road"></div>
+        <div class="building build-a"></div><div class="building build-b"></div><div class="building build-c"></div>
+        <button class="poi" style="left:55%;top:42%" data-name="Spawn" data-x="120" data-y="72" data-z="-40">⌂<span>Spawn</span></button>
+        <button class="poi" style="left:72%;top:66%" data-name="Village" data-x="188" data-y="68" data-z="35">◆<span>Village</span></button>
+        <button class="poi" style="left:31%;top:70%" data-name="Player Base" data-x="-65" data-y="81" data-z="48">⌂<span>Player Base</span></button>
+        <div class="grid-overlay"></div>
+      </div><div class="map-hint">Drag to move · Scroll to zoom · Hover for coordinates</div><div class="zoom-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset map">↺</button></div></div>
+      <div class="map-footer"><span><i class="dot green"></i> Example map loaded</span><span id="zoomValue">100%</span></div>
+    </section>
+    <aside class="side-panel"><section class="panel-card"><p class="eyebrow">CURSOR POSITION</p><div class="coords"><div><small>X</small><b id="coordX">—</b></div><div><small>Y</small><b id="coordY">—</b></div><div><small>Z</small><b id="coordZ">—</b></div></div><p class="muted" id="coordHelp">Move your cursor over the map.</p><button class="primary-button" id="copyCoords" disabled>Copy teleport command</button></section>
+    <section class="panel-card"><p class="eyebrow">SELECTED MARKER</p><h2 id="poiName">Nothing selected</h2><p class="muted" id="poiCoords">Click a map marker to inspect its coordinates.</p></section>
+    <section class="panel-card"><p class="eyebrow">MAP LEGEND</p><div class="legend"><span><i class="swatch grass"></i> Grassland</span><span><i class="swatch water-swatch"></i> Water</span><span><i class="swatch forest-swatch"></i> Forest</span><span><i class="swatch road-swatch"></i> Path / road</span></div></section>
+    <p class="prototype-note">Prototype only: terrain and coordinates are illustrative sample data. Real Java/Bedrock world parsing, map uploads, accounts and hosted map codes are not connected yet.</p></aside>
+  </main><script src="app.js"></script>
+</body></html>
