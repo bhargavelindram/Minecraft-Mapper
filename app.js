@@ -48,11 +48,12 @@
     const code = codeInput.value.trim();
     if (!code) { results.className = 'search-results'; return; }
     if (!/^\d{10}$/.test(code)) { showMessage('Enter the 10-digit map code to search.'); return; }
+    const serverName = code === demoCode ? demoName : 'Server ' + code;
+    saveMap(code, serverName);
     if (code === demoCode) {
-      saveMap(code, demoName);
-      showMessage('Map found — Pinewood Survival. Press Enter again to open it.', 'success');
+      showMessage('Map found — Pinewood Survival. Press Enter to open the interactive sample world.', 'success');
     } else {
-      showMessage('No hosted map found for this code in the preview. Once map hosting is connected, this will search the live directory.');
+      showMessage('Saved this code as "' + serverName + '". The live map directory is not connected yet, so this code cannot load a world in the preview.');
     }
   }
   codeInput.addEventListener('input', () => {
