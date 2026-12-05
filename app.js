@@ -95,20 +95,41 @@
   // Map workspace tools: local annotations, navigation and server administration.
   const workspaceStyle=document.createElement('style');
   workspaceStyle.textContent=`
-  .map-workspace-bar{width:min(1400px,100%);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0}
-  .map-tool{border:1px solid #3b4b39;background:#111a12;color:#dce8d2;border-radius:9px;padding:10px 13px;font:11px 'DM Sans',sans-serif}
-  .map-tool.active,.map-tool.primary{border-color:#b8df7d;background:#263820;color:#dafaab}
-  .map-workspace-layout{width:min(1400px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;flex:1;min-height:0}
-  .map-workspace-layout .map-canvas-wrap{width:100%;max-width:none;margin:0;min-height:260px}
-  .map-sidepanel{border:1px solid #344534;border-radius:10px;background:#101811;padding:15px;overflow:auto}
-  .map-sidepanel h3{font-size:13px;margin:0 0 12px;color:#d9efbd}
-  .map-sidepanel p,.map-sidepanel small{color:#9eae98;font-size:11px;line-height:1.5}
-  .map-sidepanel button{width:100%;margin:5px 0;padding:9px;border:1px solid #40533d;border-radius:7px;background:#1a261a;color:#e3edda;text-align:left;font-size:11px}
-  .map-sidepanel input{width:100%;margin:5px 0 10px;padding:9px;border:1px solid #40533d;border-radius:6px;background:#080e09;color:white}
+  .map-workspace-bar{order:2;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;padding:18px 0 12px}
+  .map-tool{min-height:48px;padding:13px 16px;border:1px solid #40533d;background:linear-gradient(180deg,#1b281c,#111a12);color:#e4efd9;border-radius:12px;font:600 13px 'DM Sans',sans-serif;cursor:pointer;transition:.18s}
+  .map-tool:hover{border-color:#9dc76d;transform:translateY(-1px);background:#263823}
+  .map-tool.active,.map-tool.primary{border-color:#b8df7d;background:#304727;color:#e4ffc0;box-shadow:0 0 0 2px #b8df7d20}
+  .map-workspace-layout{width:min(1400px,100%);margin:0 auto;display:flex;flex-direction:column;gap:0;flex:1;min-height:0}
+  .map-workspace-layout .map-canvas-wrap{order:1;flex:1;width:100%;max-width:none;margin:0;min-height:300px}
+  .map-sidepanel{order:3;width:100%;box-sizing:border-box;border:1px solid #344534;border-radius:16px;background:linear-gradient(145deg,#131d14,#0d140e);padding:20px;margin:0 0 12px;overflow:visible}
+  .map-sidepanel h3{font-size:14px;letter-spacing:1px;margin:0 0 14px;color:#d9efbd}
+  .map-sidepanel p,.map-sidepanel small{color:#aebda5;font-size:12px;line-height:1.5}
+  .map-sidepanel hr{border-color:#344534;margin:20px 0}
+  .map-sidepanel button{min-height:42px;margin:4px;padding:10px 14px;border:1px solid #40533d;border-radius:9px;background:#1a261a;color:#e3edda;text-align:left;font-size:12px;cursor:pointer}
+  .map-sidepanel input{width:100%;box-sizing:border-box;margin:5px 0 10px;padding:12px;border:1px solid #40533d;border-radius:9px;background:#080e09;color:white}
   .map-viewport{position:relative;overflow:hidden}
   .map-viewport canvas{transform-origin:0 0;will-change:transform}
-  .map-workspace-footer{display:flex;gap:8px;align-items:center}
-  @media(max-width:850px){.map-workspace-layout{grid-template-columns:1fr}.map-sidepanel{max-height:210px}.map-viewer{overflow:auto}.map-canvas-wrap{min-height:55vh}}
+  .map-marker-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+  .map-marker{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 3px 5px #000b)}
+  .map-marker circle{stroke:#f2f7e8;stroke-width:3;fill:#263c29}
+  .map-marker text{fill:#f5ffea;font:800 19px 'DM Sans',sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .map-marker .marker-label{fill:#f5f7ed;font:700 12px 'DM Sans',sans-serif;text-anchor:start;paint-order:stroke;stroke:#101810;stroke-width:4px;stroke-linejoin:round}
+  .map-marker image{clip-path:circle(17px at center)}
+  .territory-shape{fill:#a8d76b22;stroke:#c5ec85;stroke-width:3;stroke-dasharray:8 5;vector-effect:non-scaling-stroke}
+  .territory-label{fill:#eff9dc;font:700 13px 'DM Sans',sans-serif;paint-order:stroke;stroke:#101810;stroke-width:4px}
+  .annotation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .annotation-group{min-width:0;padding:16px;border:1px solid #ffffff16;border-radius:13px;background:#0c140d99}
+  .annotation-group h4{margin:0 0 12px;color:#d8edc2;font-size:12px;letter-spacing:.8px}
+  .annotation-list{display:grid;gap:8px}
+  .annotation-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff14;border-radius:10px;background:#172218}
+  .annotation-item .annotation-letter{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#385332;color:#efffd8;font-weight:800}
+  .annotation-item .annotation-copy{min-width:0;flex:1}
+  .annotation-item .annotation-copy b{display:block;color:#e7f0df;font-size:12px;overflow-wrap:anywhere}
+  .annotation-item .annotation-copy small{display:block;color:#9cac94;font:10px 'DM Mono',monospace}
+  .annotation-item button{min-height:34px;width:auto;margin:0;padding:7px 10px;font-size:11px}
+  .workspace-help{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#1b281c;color:#b7c9aa!important}
+  .map-viewer{overflow:auto}
+  @media(max-width:850px){.map-workspace-layout{display:flex;flex-direction:column}.map-workspace-layout .map-canvas-wrap{min-height:48vh;flex:none}.map-sidepanel{max-height:none}.map-workspace-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.annotation-grid{grid-template-columns:1fr}}
   `;
   document.head.appendChild(workspaceStyle);
   const viewerTop=document.querySelector('.map-viewer-top'),mapWrap=document.querySelector('.map-canvas-wrap'),viewerBottom=document.querySelector('.map-viewer-bottom');
@@ -116,19 +137,35 @@
   toolsBar.innerHTML='<button class="map-tool" data-action="zoom-in">＋ Zoom</button><button class="map-tool" data-action="zoom-out">− Zoom</button><button class="map-tool" data-action="reset">Fit map</button><button class="map-tool" data-action="place">＋ Place</button><button class="map-tool" data-action="territory">▱ Territory</button><button class="map-tool" data-action="polygon">⬡ Polygon</button><button class="map-tool" data-action="spawn">◎ Set spawn</button><button class="map-tool" data-action="waypoint">⚑ Waypoint</button><button class="map-tool" data-action="invite">＋ Invite player</button><button class="map-tool" data-action="admin">Player mode</button>';
   viewerTop.after(toolsBar);
   const layout=document.createElement('div');layout.className='map-workspace-layout';
-  const side=document.createElement('aside');side.className='map-sidepanel';side.innerHTML='<h3>WORLD DETAILS</h3><p id="worldHelp">Select a tool, then click the map. Scroll to zoom and drag to move around.</p><div id="worldSelection"><small>Click the map to inspect coordinates.</small></div><hr style="border-color:#344534;margin:14px 0"><h3>MAP MARKERS</h3><div id="worldMarkers"><small>No markers yet.</small></div>';
-  mapWrap.parentNode.insertBefore(layout,mapWrap);layout.append(mapWrap,side);
+  const side=document.createElement('aside');side.className='map-sidepanel';side.innerHTML='<h3>WORLD TOOLS & DETAILS</h3><p class="workspace-help" id="worldHelp">Choose a tool below the map, then click the map to add or edit world details.</p><div id="worldSelection"><small>Click the map to inspect coordinates.</small></div><hr><div class="annotation-grid"><section class="annotation-group"><h4>PLACES & SPAWN</h4><div id="worldPlaces" class="annotation-list"></div></section><section class="annotation-group"><h4>TERRITORIES</h4><div id="worldTerritories" class="annotation-list"></div></section><section class="annotation-group"><h4>WAYPOINTS</h4><div id="worldWaypoints" class="annotation-list"></div></section></div>';
+  mapWrap.parentNode.insertBefore(layout,mapWrap);layout.append(mapWrap,side);layout.insertBefore(toolsBar,side);
   let mapZoom=1,mapPanX=0,mapPanY=0,dragStart=null,dragMoved=false,toolMode='inspect',territoryStart=null,polygonPoints=[],mapIsAdmin=false;
   const mapState={places:[],territories:[],waypoints:[],spawn:null};
   function activeCode(){return (document.getElementById('viewerCode').textContent.match(/\d{10}/)||[])[0]||'unknown'}
   function stateKey(){return 'mm_annotations_'+activeCode()}
   function loadAnnotations(){try{const s=JSON.parse(localStorage.getItem(stateKey())||'{}');Object.assign(mapState,{places:s.places||[],territories:s.territories||[],waypoints:s.waypoints||[],spawn:s.spawn||null})}catch{}renderMarkers()}
   function persistAnnotations(){localStorage.setItem(stateKey(),JSON.stringify(mapState));renderMarkers()}
-  function renderMarkers(){const host=document.getElementById('worldMarkers');if(!host)return;const all=[...mapState.places.map(x=>['Place',x]),...mapState.waypoints.map(x=>['Waypoint',x]),...mapState.territories.map(x=>['Territory',x])];if(mapState.spawn)all.unshift(['Spawn',mapState.spawn]);host.innerHTML=all.length?all.map(([kind,x])=>'<p><b>'+kind+':</b> '+esc(x.name||kind)+' <small>('+x.x+', '+x.y+', '+x.z+')</small></p>').join(''):'<small>No markers yet.</small>'}
+  const markerSvgNS='http://www.w3.org/2000/svg';
+  const markerLayer=document.createElementNS(markerSvgNS,'svg');markerLayer.setAttribute('class','map-marker-layer');markerLayer.setAttribute('viewBox','0 0 960 640');markerLayer.setAttribute('preserveAspectRatio','xMidYMid meet');mapWrap.appendChild(markerLayer);
+  function mapPoint(item){const b=activeBounds||{minX:-480,maxX:480,minZ:-320,maxZ:320};return{x:(Number(item.x)-b.minX)/(b.maxX-b.minX)*960,y:(Number(item.z)-b.minZ)/(b.maxZ-b.minZ)*640}}
+  function svgEl(tag,attrs,parent){const n=document.createElementNS(markerSvgNS,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,String(v)));if(parent)parent.appendChild(n);return n}
+  function renderMarkers(){
+    const groups=[['worldPlaces',[...mapState.places.map(x=>['Place',x]),...(mapState.spawn?[['Spawn',mapState.spawn]]:[])]],['worldTerritories',mapState.territories.map(x=>['Territory',x])],['worldWaypoints',mapState.waypoints.map(x=>['Waypoint',x])]];
+    markerLayer.replaceChildren();
+    const markerItems=[...mapState.places.map(x=>['Place',x]),...mapState.waypoints.map(x=>['Waypoint',x]),...(mapState.spawn?[['Spawn',mapState.spawn]]:[])];
+    markerItems.forEach(([kind,item])=>{const pt=mapPoint(item),g=svgEl('g',{class:'map-marker',transform:'translate('+pt.x+' '+pt.y+')'},markerLayer);g.style.pointerEvents='auto';const title=svgEl('title',{},g);title.textContent=item.name||kind;
+      if(item.iconUrl){svgEl('circle',{cx:0,cy:0,r:19},g);svgEl('image',{href:item.iconUrl,x:-16,y:-16,width:32,height:32,preserveAspectRatio:'xMidYMid slice'},g)}
+      else{svgEl('circle',{cx:0,cy:0,r:19},g);const t=svgEl('text',{x:0,y:1},g);t.textContent=(item.name||kind).trim().charAt(0).toUpperCase()||kind.charAt(0)}
+      const label=svgEl('text',{class:'marker-label',x:25,y:4},g);label.textContent=item.name||kind;
+      g.addEventListener('click',e=>{e.stopPropagation();coords.textContent='X: '+item.x+'   Y: '+item.y+'   Z: '+item.z;document.getElementById('worldSelection').textContent=(item.name||kind)+' · X '+item.x+' Y '+item.y+' Z '+item.z;selectedXYZ={x:item.x,y:item.y,z:item.z};copyTeleport.disabled=false});
+    });
+    mapState.territories.forEach(item=>{const points=item.points?.map(mapPoint);if(points?.length>=3){svgEl('polygon',{class:'territory-shape',points:points.map(p=>p.x+','+p.y).join(' ')},markerLayer);const c=points.reduce((a,p)=>({x:a.x+p.x/points.length,y:a.y+p.y/points.length}),{x:0,y:0});const label=svgEl('text',{class:'territory-label',x:c.x,y:c.y},markerLayer);label.textContent=item.name||'Territory'}else if(Number.isFinite(item.endX)&&Number.isFinite(item.endZ)){const p1=mapPoint(item),p2=mapPoint({x:item.endX,z:item.endZ});svgEl('rect',{class:'territory-shape',x:Math.min(p1.x,p2.x),y:Math.min(p1.y,p2.y),width:Math.abs(p2.x-p1.x),height:Math.abs(p2.y-p1.y)},markerLayer);const label=svgEl('text',{class:'territory-label',x:Math.min(p1.x,p2.x)+8,y:Math.min(p1.y,p2.y)+18},markerLayer);label.textContent=item.name||'Territory'}});
+    groups.forEach(([id,items])=>{const host=document.getElementById(id);if(!host)return;host.replaceChildren();if(!items.length){const empty=document.createElement('small');empty.textContent='Nothing added yet.';host.append(empty);return}items.forEach(([kind,item])=>{const row=document.createElement('div');row.className='annotation-item';const letter=document.createElement('span');letter.className='annotation-letter';letter.textContent=item.iconUrl?'▧':(item.name||kind).trim().charAt(0).toUpperCase();const copy=document.createElement('div');copy.className='annotation-copy';const name=document.createElement('b');name.textContent=item.name||kind;const meta=document.createElement('small');meta.textContent=kind==='Territory'?'AREA':('X '+item.x+' · Y '+item.y+' · Z '+item.z);copy.append(name,meta);row.append(letter,copy);if(kind!=='Spawn'){const del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{if(kind==='Place')mapState.places=mapState.places.filter(x=>x!==item);else if(kind==='Waypoint')mapState.waypoints=mapState.waypoints.filter(x=>x!==item);else mapState.territories=mapState.territories.filter(x=>x!==item);persistAnnotations()};row.append(del)}host.append(row)})});
+  }
   function applyMapTransform(){mapCanvas.style.transform='translate('+mapPanX+'px,'+mapPanY+'px) scale('+mapZoom+')'}
   function setTool(mode){toolMode=mode;territoryStart=null;polygonPoints=[];toolsBar.querySelectorAll('[data-action]').forEach(b=>b.classList.toggle('active',b.dataset.action===mode));document.getElementById('worldHelp').textContent=({inspect:'Click anywhere to inspect block coordinates.',place:'Click the map to add a named place.',territory:'Click two opposite corners to create a rectangular territory.',polygon:'Click polygon corners, then choose Finish polygon.',spawn:'Click the map to set the server spawn point.',waypoint:'Click the map to save a private waypoint.'})[mode]||'Map navigation controls.'}
   function coordsAt(e){const rect=mapCanvas.getBoundingClientRect(),sx=(e.clientX-rect.left)/mapZoom,sy=(e.clientY-rect.top)/mapZoom,x=Math.max(0,Math.min(mapCanvas.width-1,sx)),z=Math.max(0,Math.min(mapCanvas.height-1,sy)),b=activeBounds;const wx=b?Math.round(b.minX+x/mapCanvas.width*(b.maxX-b.minX)):Math.round(x-480),wz=b?Math.round(b.minZ+z/mapCanvas.height*(b.maxZ-b.minZ)):Math.round(z-320),hx=activeMapWidth?Math.min(activeMapWidth-1,Math.floor(x/mapCanvas.width*activeMapWidth)):0,hy=activeMapHeight?Math.min(activeMapHeight-1,Math.floor(z/mapCanvas.height*activeMapHeight)):0,y=activeHeightMap?Number(activeHeightMap[hy*activeMapWidth+hx]):72;return{x:wx,y,z:wz}}
-  function addNamed(kind,p){const name=prompt(kind+' name:');if(!name||!name.trim())return;const item={name:name.trim(),...p};if(kind==='Place')mapState.places.push(item);else if(kind==='Waypoint')mapState.waypoints.push(item);else mapState.spawn=item;persistAnnotations()}
+  function addNamed(kind,p){const name=prompt(kind+' name:');if(!name||!name.trim())return;const iconUrl=prompt('Optional icon image URL (leave blank to use the first letter):','')?.trim()||'';const item={name:name.trim(),iconUrl,...p};if(kind==='Place')mapState.places.push(item);else if(kind==='Waypoint')mapState.waypoints.push(item);else mapState.spawn=item;persistAnnotations()}
   toolsBar.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;if(a==='invite'){const email=prompt('Invite an existing Minecraft Mapper account by email:');if(email&&window.MinecraftCloud)window.MinecraftCloud.invite(activeCode(),email).then(()=>document.getElementById('worldHelp').textContent='Player invited successfully.').catch(err=>document.getElementById('worldHelp').textContent=err.message);return}else if(a==='zoom-in')mapZoom=Math.min(8,mapZoom*1.25);else if(a==='zoom-out')mapZoom=Math.max(.5,mapZoom/1.25);else if(a==='reset'){mapZoom=1;mapPanX=mapPanY=0}else if(a==='admin'){mapIsAdmin=!mapIsAdmin;b.textContent=mapIsAdmin?'Admin mode ON':'Player mode';setTool('inspect')}else if(['place','territory','polygon','spawn','waypoint'].includes(a)){if(['place','territory','polygon','spawn'].includes(a)&&!mapIsAdmin){document.getElementById('worldHelp').textContent='Switch to Admin mode to use this tool.';return}setTool(a)}applyMapTransform()});
   mapWrap.addEventListener('wheel',e=>{e.preventDefault();mapZoom=Math.max(.5,Math.min(8,mapZoom*(e.deltaY<0?1.12:.89)));applyMapTransform()},{passive:false});
   mapCanvas.addEventListener('pointerdown',e=>{if(toolMode==='inspect'&&e.button===0){dragStart={x:e.clientX,y:e.clientY,px:mapPanX,py:mapPanY};dragMoved=false;mapCanvas.setPointerCapture(e.pointerId)}});
