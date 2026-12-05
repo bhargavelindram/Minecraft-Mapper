@@ -21,12 +21,16 @@
       savedWrap.innerHTML = '<div class="empty-saved"><span>▧</span><p>Your explored worlds will appear here.</p></div>';
       return;
     }
-    savedWrap.innerHTML = list.map(item => '<div class="saved-item"><div class="saved-thumb">▦</div><div class="saved-info"><b></b><small></small></div><button class="saved-open" type="button">Open map ↗</button></div>').join('');
+    savedWrap.innerHTML = list.map(item => '<div class="saved-item"><div class="saved-thumb">▦</div><div class="saved-info"><b></b><small></small></div><button class="saved-rename" type="button">Rename</button><button class="saved-open" type="button">Open map ↗</button></div>').join('');
     [...savedWrap.querySelectorAll('.saved-item')].forEach((node,index) => {
       const item = list[index];
       node.querySelector('b').textContent = item.name;
       node.querySelector('small').textContent = 'CODE ' + item.code;
-      node.querySelector('button').addEventListener('click', () => openMap(item.code, item.name));
+      node.querySelector('.saved-rename').addEventListener('click', () => {
+        const nextName = window.prompt('Server name for map ' + item.code + ':', item.name);
+        if (nextName && nextName.trim()) { saveMap(item.code, nextName.trim()); }
+      });
+      node.querySelector('.saved-open').addEventListener('click', () => openMap(item.code, item.name));
     });
   }
   function showMessage(message, kind='') {
